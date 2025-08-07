@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Focus Up - Login</title>
+  <link rel="stylesheet" href="login.css" />
+  <style>
+    /* Validation Dialog Styles */
+    .validation-dialog-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999 !important; /* very high to appear on top */
+    }
+
+    .validation-dialog {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 8px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .validation-dialog h5 {
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .validation-dialog p {
+      font-size: 1rem;
+      margin: 0 0 15px 0;
+    }
+
+    /* Optional: style button */
+    #validationDialogCloseBtn {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2><span>Focus Up - Login</span></h2>
+    <div class="form-box">
+      <!-- CSS Tab Switch -->
+      <input type="radio" name="tab" id="loginTab" checked />
+      <div class="tab"></div>
+
+      <!-- Login Form -->
+      <form class="form login-form" id="loginForm">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="Enter your email" required />
+
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password" required />
+
+        <!-- Fixed layout for button and link -->
+        <div class="login-actions">
+          <button type="submit" class="login-btn">Login</button>
+          <a href="forget password.html" class="forgot">Forgot Password?</a>
+        </div>
+      </form>
+    </div>
+
+    <footer>
+      <p> Don't have an account? <a href="signup.html"><strong>Sign Up</strong></a></p><br />
+      <p>© 2025 Focus Up. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Validation Dialog Box -->
+  <div id="validationDialog" class="validation-dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="validationDialogTitle" aria-describedby="validationDialogMessage" tabindex="-1">
+    <div class="validation-dialog" role="document">
+      <h5 id="validationDialogTitle">Alert</h5>
+      <p id="validationDialogMessage"></p>
+      <button id="validationDialogCloseBtn" class="btn btn-primary btn-sm mt-3">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Initialize a demo user if none exists (you can remove this if you have your own signup flow)
+    if (!localStorage.getItem('userEmail')) {
+      localStorage.setItem('userEmail', 'test@example.com');
+      localStorage.setItem('userPassword', '123456');
+    }
+
+    const validationDialog = document.getElementById('validationDialog');
+    const validationDialogMessage = document.getElementById('validationDialogMessage');
+    const validationDialogCloseBtn = document.getElementById('validationDialogCloseBtn');
+
+    function showValidationDialog(message) {
+      validationDialogMessage.textContent = message;
+      validationDialog.style.display = 'flex';
+      validationDialogCloseBtn.focus();
+    }
+
+    function hideValidationDialog() {
+      validationDialog.style.display = 'none';
+    }
+
+    validationDialogCloseBtn.addEventListener('click', hideValidationDialog);
+
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+
+      const savedEmail = localStorage.getItem('userEmail');
+      const savedPassword = localStorage.getItem('userPassword');
+
+      if (!email || !password) {
+        showValidationDialog("Please fill in all login details.");
+        return;
+      } else if (email === savedEmail && password === savedPassword) {
+        localStorage.setItem("loggedInUser", email);
+        window.location.href = 'HomePage.html';
+      } else {
+        showValidationDialog("Invalid email or password. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

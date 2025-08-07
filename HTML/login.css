@@ -1,0 +1,148 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url('https://t4.ftcdn.net/jpg/01/19/11/55/360_F_119115529_mEnw3lGpLdlDkfLgRcVSbFRuVl6sMDty.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px 30px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.container h2 span {
+  color: #000000;
+}
+
+/* Hide radio buttons */
+input[type="radio"] {
+  display: none;
+}
+
+/* Tab buttons */
+.tab {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  margin: 0 5px;
+  border: none;
+  background-color: #eee;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#loginTab:checked ~ .tab label[for="loginTab"],
+#signupTab:checked ~ .tab label[for="signupTab"] {
+  background-color: hsl(0, 0%, 100%);
+  color: rgb(161, 3, 3);
+}
+
+/* Form layout */
+.form {
+  display: none;
+  flex-direction: column;
+  text-align: left;
+  animation: fade 0.3s ease-in;
+}
+
+#loginTab:checked ~ .login-form {
+  display: flex;
+}
+
+#signupTab:checked ~ .signup-form {
+  display: flex;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form label {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form input {
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form input:focus {
+  border-color: #007bff;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.terms input {
+  margin-right: 10px;
+}
+
+.login-btn {
+  margin-top: 1px;
+  align-self: center;
+  width: 100%;
+  padding: 12px;
+  background-color: #1277e4;
+  color: white;
+  font-weight: bold;        
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #0056b3;
+}
+
+.forgot {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+footer {
+  margin-top: 20px;
+  font-size: 12px;
+color: #200f0f;
+}
